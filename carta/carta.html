@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta de Flores Amarillas</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #fffbe6, #ffeaa7);
+      overflow-x: hidden;
+    }
+
+    .carta {
+      max-width: 700px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      padding: 50px 40px;
+      animation: fadeIn 2s ease-out;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      color: #e74c3c;
+      animation: pulse 2s infinite;
+    }
+
+    h2 {
+      font-size: 1.6em;
+      color: #f1c40f;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .bloque {
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease;
+    }
+
+    .bloque.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .foto {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      margin: 20px auto;
+      display: block;
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px;
+      border: 2px dashed #f1c40f;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      transform: rotate(-2deg);
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    .polaroid img {
+      width: 150px;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .firma {
+      text-align: right;
+      font-style: italic;
+      color: #888;
+      margin-top: 40px;
+    }
+
+    #cartaEspecial {
+      display: none;
+      margin-top: 30px;
+      padding: 30px;
+      background: #fff8dc;
+      border-radius: 15px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      animation: fadeInCarta 1s ease;
+    }
+
+    @keyframes fadeInCarta {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .boton-carta {
+      padding: 12px 20px;
+      font-size: 1em;
+      background-color: #f1c40f;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    #celebracion {
+      display: none;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #globos {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .globo {
+      width: 30px;
+      height: 40px;
+      background: #f1c40f;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      animation: subir 4s ease-out forwards;
+    }
+
+    @keyframes subir {
+      to {
+        transform: translateY(-220px);
+        opacity: 0;
+      }
+    }
+
+    .album-scroll {
+      overflow: hidden;
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    .album-track {
+      display: flex;
+      gap: 20px;
+      animation: deslizar 30s linear infinite;
+    }
+
+    .album-track img {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    @keyframes deslizar {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* 🌸 Pétalos cayendo */
+    #petalos {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .petalito {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-image: url('petalo.png');
+      background-size: cover;
+      animation: caer 8s linear infinite;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="petalos"></div>
+
+  <div class="carta">
+    <h1>💖 Felices dos años, mi amor 💖</h1>
+    <h2>🌼 Nuestra Carta del 21 de Septiembre 🌼</h2>
+
+    <div class="bloque">
+      <p>
+        Hoy te regalo flores amarillas, pero también recuerdos, sonrisas y momentos que hemos compartido. Esta carta es un pequeño rincón para nosotros.
+      </p>
+    </div>
+
+    <div class="bloque">
+      <img src="1.jpg" alt="Foto juntos" class="foto">
+      <p>
+        Esta foto me recuerda lo feliz que me siento contigo. Cada instante contigo es como un pétalo que cae suavemente en mi corazón.
+      </p>
+    </div>
+
+    <div class="bloque">
+      <img src="2.jpg" alt="Otro momento especial" class="foto">
+      <p>
+        Y aquí, otro momento que guardo como un tesoro. Porque tú eres mi primavera, incluso cuando el calendario dice que es otoño.
+      </p>
+    </div>
+
+    <div class="bloque">
+      <h2>🌻 Galería de Recuerdos 🌻</h2>
+      <div class="galeria">
+        <div class="polaroid"><img src="1.jpg" alt="Recuerdo 1"></div>
+        <div class="polaroid"><img src="2.jpg" alt="Recuerdo 2"></div>
+        <div class="polaroid"><img src="3.jpg" alt="Recuerdo 3"></div>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <h2>🎞️ Álbum de Recuerdos en Movimiento 🎞️</h2>
+      <div class="album-scroll">
+        <div class="album-track">
+          <img src="1.jpg" alt="Recuerdo 1">
+          <img src="2.jpg" alt="Recuerdo 2">
+          <img src="3.jpg" alt="Recuerdo 3">
+          <img src="4.jpg" alt="Recuerdo 4">
+          <img src="5.jpg" alt="Recuerdo 5">
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque" style="text-align:center;">
+      <button class="boton-carta" onclick="mostrarCarta()">💌 Abrir carta especial</button>
+    </div>
+
+    <div id="cartaEspecial">
+      <h2 style="color:#e67e22;">
+              <h2 style="color:#e67e22;">Para ti, con todo mi corazón 💛</h2>
+      <p style="font-size: 1.1em; line-height: 1.6; text-align: justify;">
+        Quería guardar estas palabras para un momento especial.  
+        Gracias por ser luz, por ser calma, por ser esa flor amarilla que florece incluso en los días nublados.  
+        Cada instante contigo es un regalo, y esta carta es solo un reflejo de lo mucho que significas para mí.
+      </p>
+      <p style="text-align:right; font-style:italic; color:#888;">—Antonio 🌻</p>
+    </div>
+
+    <div id="celebracion">
+      <div id="globos"></div>
+      <h2 style="color:#e74c3c; font-size:2em;">🎈 Felices dos años de relación 🎈</h2>
+    </div>
+
+    <div class="bloque firma">
+      Con cariño, Antonio 🌻
+    </div>
+  </div>
+
+  <script>
+    // Animación al hacer scroll
+    const bloques = document.querySelectorAll('.bloque');
+    const mostrarBloques = () => {
+      bloques.forEach(b => {
+        const top = b.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) {
+          b.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', mostrarBloques);
+    window.addEventListener('load', mostrarBloques);
+
+    // Mostrar carta especial
+    function mostrarCarta() {
+      const carta = document.getElementById('cartaEspecial');
+      carta.style.display = 'block';
+      carta.scrollIntoView({ behavior: 'smooth' });
+      mostrarCelebracion();
+    }
+
+    // Celebración con globos
+    function mostrarCelebracion() {
+      document.getElementById('celebracion').style.display = 'block';
+      lanzarGlobos();
+    }
+
+    function lanzarGlobos() {
+      const contenedor = document.getElementById('globos');
+      for (let i = 0; i < 12; i++) {
+        const globo = document.createElement('div');
+        globo.className = 'globo';
+        globo.style.left = `${Math.random() * 90}%`;
+        globo.style.background = getColorAleatorio();
+        globo.style.animationDuration = `${3 + Math.random() * 2}s`;
+        contenedor.appendChild(globo);
+      }
+    }
+
+    function getColorAleatorio() {
+      const colores = ['#f1c40f', '#e74c3c', '#9b59b6', '#3498db', '#2ecc71'];
+      return colores[Math.floor(Math.random() * colores.length)];
+    }
+
+    // 🌸 Lanzar pétalos al cargar
+    function lanzarPetalos() {
+      const contenedor = document.getElementById('petalos');
+      for (let i = 0; i < 20; i++) {
+        const petalo = document.createElement('div');
+        petalo.className = 'petalito';
+        petalo.style.left = `${Math.random() * 100}%`;
+        petalo.style.animationDuration = `${6 + Math.random() * 4}s`;
+        petalo.style.animationDelay = `${Math.random() * 5}s`;
+        contenedor.appendChild(petalo);
+      }
+    }
+    window.addEventListener('load', lanzarPetalos);
+  </script>
+
+</body>
+</html>
